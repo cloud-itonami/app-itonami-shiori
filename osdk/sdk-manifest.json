@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shiori-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiShiori",
+  "ontologySha256": "8276a8143ed40f0486078956dc85c117eeceb356cd288629a1bcbd14cd0dff50",
+  "ontologyMetadataSha256": "a6c0191c9907415ac2439631960dffb57423991176272751240f361eaf12ad94",
+  "sdkTreeSha256": "e742a513c84375e18f6e6e78b7675cfb3ab44464801db63ee8ec14753b683764",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4731bd8524500ed5af651c552b675c1572cfc72b203affd7b53398f48c6e82cb"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "2e3287ea2d52ea2cdd5624a29310bc8bfeae703a50128a4e0a32a2ffccb24e39"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e5495cb754f08a0fd7be50af5db91cfb5e3b99b7ff902dfb9e507fd26a42f817"
+    },
+    {
+      "path": "sdk/ontology/actions/detectReliefGap.ts",
+      "sha256": "cf4690bb1d0683feecd64219badf324a317c9ffff3e36d639274bca31c88ea95"
+    },
+    {
+      "path": "sdk/ontology/actions/emitControlDatom.ts",
+      "sha256": "83c4981baec274605405cf9a949b8f44c803b5386034bd5f3944cb12e32e5096"
+    },
+    {
+      "path": "sdk/ontology/actions/generateCoverageReport.ts",
+      "sha256": "5c3bead9eb1024de5fec5fa40bf9b4b1198e001b78c610447ad47d671bbc6deb"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestObservationSignal.ts",
+      "sha256": "f0dcf8afd1e60c5c0a708db11c5e1b9ef9acd99d3219ec905c2f92c5b8a996b8"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeReliefRoute.ts",
+      "sha256": "b028ae6b62dbf13040ef2331303300ddb7fba0e6decd2f2d2987534dc81ca709"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "05b25e93baed85ffd21b8c13ea2f9a0c5b4976f00ed273670b2ecd4f3c70bb4e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5cffbc656071a2e8f9e3908fd5b7e1453dad8a0d72c39e5f03e67237696323fa"
+    },
+    {
+      "path": "sdk/ontology/objects/CoverageReport.ts",
+      "sha256": "075cd78446c0ea3cfcbe1488518d2712f0ae700878212b092350fd50c29b00e6"
+    },
+    {
+      "path": "sdk/ontology/objects/DatomEmit.ts",
+      "sha256": "7742e4eda2f0512b7757e1c01de594ddfede3e3164b41055f4e48a5bfbee513d"
+    },
+    {
+      "path": "sdk/ontology/objects/ObservationSignal.ts",
+      "sha256": "833065c36d698a5c077f6caf31030f3a7f3151f9f9ab7634ee0d5989ac2baed7"
+    },
+    {
+      "path": "sdk/ontology/objects/ReliefGap.ts",
+      "sha256": "01fc191e7206fae553e61552c6c52c383757911c855fead48feb9cfb194829b0"
+    },
+    {
+      "path": "sdk/ontology/objects/ReliefRoute.ts",
+      "sha256": "3c66dc18692c9e489543d015d5d8541f915705dd75bc5be48b1fc4e2ecc4eb78"
+    },
+    {
+      "path": "sdk/ontology/objects/WellbecomingCohort.ts",
+      "sha256": "193f27c888b191bb33d9f29cb104a2e7d68c6bb4e07a0ec7986cbc0625407542"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
