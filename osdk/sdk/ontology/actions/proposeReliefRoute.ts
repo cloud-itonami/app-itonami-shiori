@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace proposeReliefRoute {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +47,17 @@ export namespace proposeReliefRoute {
       nullable: false;
       type: 'string';
     };
-    isOperatorApproved: {
-      displayName: 'IsOperatorApproved';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     proposedAt: {
       displayName: 'ProposedAt';
@@ -53,14 +65,20 @@ export namespace proposeReliefRoute {
       nullable: false;
       type: 'timestamp';
     };
-    routeDescription: {
-      displayName: 'RouteDescription';
+    proposedBy: {
+      displayName: 'ProposedBy';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    transparencyLevel: {
-      displayName: 'TransparencyLevel';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    routeDescription: {
+      displayName: 'RouteDescription';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,9 +98,11 @@ export namespace proposeReliefRoute {
   };
 
   /**
-   * Generates a transparent relief pathway proposal linked to an identified relief gap.
+   * Generates a transparent relief route proposal for a detected gap, subject to operator approval.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +113,17 @@ export namespace proposeReliefRoute {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOperatorApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly proposedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly routeDescription: ActionParam.PrimitiveType<'string'>;
+    readonly proposedBy: ActionParam.PrimitiveType<'string'>;
 
-    readonly transparencyLevel: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly routeDescription: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace proposeReliefRoute {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generates a transparent relief pathway proposal linked to an identified relief gap.
+     * Generates a transparent relief route proposal for a detected gap, subject to operator approval.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: proposeReliefRoute.Params,
@@ -124,28 +148,31 @@ export namespace proposeReliefRoute {
 }
 
 /**
- * Generates a transparent relief pathway proposal linked to an identified relief gap.
+ * Generates a transparent relief route proposal for a detected gap, subject to operator approval.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isOperatorApproved]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} proposedAt
+ * @param {ActionParam.PrimitiveType<"string">} proposedBy
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} routeDescription
- * @param {ActionParam.PrimitiveType<"string">} transparencyLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface proposeReliefRoute extends ActionDefinition<proposeReliefRoute.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'proposeReliefRoute';
-    description: 'Generates a transparent relief pathway proposal linked to an identified relief gap.';
+    description: 'Generates a transparent relief route proposal for a detected gap, subject to operator approval.';
     displayName: 'Propose Relief Route';
     modifiedEntities: {
       ReliefRoute: {

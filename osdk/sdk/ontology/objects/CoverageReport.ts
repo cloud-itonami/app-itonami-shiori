@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ObservationSignal } from './ObservationSignal.js';
-import type { DatomEmit } from './DatomEmit.js';
+import type { WellbecomingCohort } from './WellbecomingCohort.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +17,7 @@ import type {
 
 export namespace CoverageReport {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'coverageRatio'
     | 'createdAt'
     | 'egressPermitted'
@@ -25,17 +25,23 @@ export namespace CoverageReport {
     | 'executionMode'
     | 'generatedAt'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'reportTitle'
+    | 'ontologyVerificationState'
+    | 'reportScope'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly aggregatedReport: $SingleLinkAccessor<ObservationSignal>;
-    readonly emittedDatoms: DatomEmit.ObjectSet;
+    readonly coverageReports: $SingleLinkAccessor<WellbecomingCohort>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +87,21 @@ export namespace CoverageReport {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportTitle'
+     *   display name: 'ReportScope'
      */
-    readonly reportTitle: $PropType['string'] | undefined;
+    readonly reportScope: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +144,7 @@ export interface CoverageReport extends $ObjectTypeDefinition {
     strictProps: CoverageReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CoverageReport';
-    description: 'An analytical report summarizing Wellbecoming observation coverage across cohorts.';
+    description: 'A generated report summarizing Wellbecoming relief coverage across cohorts.';
     displayName: 'Coverage Report';
     icon: {
       type: 'blueprint';
@@ -141,19 +153,24 @@ export interface CoverageReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      aggregatedReport: $ObjectMetadata.Link<ObservationSignal, false>;
-      emittedDatoms: $ObjectMetadata.Link<DatomEmit, true>;
+      coverageReports: $ObjectMetadata.Link<WellbecomingCohort, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +216,21 @@ export interface CoverageReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'OntologyVerificationState'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportTitle'
+       *   display name: 'ReportScope'
        */
-      reportTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      reportScope: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

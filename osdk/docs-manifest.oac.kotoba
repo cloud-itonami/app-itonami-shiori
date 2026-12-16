@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-shiori
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.wellbecomingreliefobservatory.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-shiori")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 9057)
+    (:md/sha256 "f6362ac0f4c82f8524cbf2c76ba22aa2cee62ee160b7b039b9d72b8f0cc28ba6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 667)
+    (:md/sha256 "969fc601210b8cb5ffb02df433995703179c575913d5a6ed67e0716d85fe79a9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "wasm/README.md")
+    (:md/role :readme)
+    (:md/bytes 3558)
+    (:md/sha256 "3e31cc4ca31e068829b885efdf7a673590ead80d2937086c214475a2537d44fa"))
+
+)

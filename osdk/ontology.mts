@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,118 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-shiori under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objWellbecomingCohort = defineObject({
-  apiName: "WellbecomingCohort",
-  displayName: "Wellbecoming Cohort",
-  pluralDisplayName: "Wellbecoming Cohorts",
-  description: "A structural cohort group observed for aggregate Wellbecoming burden patterns.",
+export const objObservationSignal = defineObject({
+  apiName: "ObservationSignal",
+  displayName: "Observation Signal",
+  pluralDisplayName: "Observation Signals",
+  description: "A public, structural, cohort-level Wellbecoming burden signal ingested from the KSE mesh.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    signalSource: str(),
     cohortLabel: str(),
-    populationSize: int(),
-    observationWindowStart: ts(),
-    observationWindowEnd: ts(),
+    burdenMagnitude: dbl(),
+    observedAt: ts(),
     isConsentGated: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,20 +155,23 @@ export const objReliefGap = defineObject({
   apiName: "ReliefGap",
   displayName: "Relief Gap",
   pluralDisplayName: "Relief Gaps",
-  description: "A structural gap in Wellbecoming relief identified through cohort-level analysis.",
+  description: "A detected structural gap where Wellbecoming relief is insufficient relative to observed burden.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    gapDescription: str(),
-    severityScore: dbl(),
+    gapSeverity: dbl(),
+    gapDrivers: str(),
     detectedAt: ts(),
     isResolved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,43 +181,23 @@ export const objReliefRoute = defineObject({
   apiName: "ReliefRoute",
   displayName: "Relief Route",
   pluralDisplayName: "Relief Routes",
-  description: "A transparent, proposed relief pathway derived from observed Wellbecoming burdens.",
+  description: "A transparent, operator-gated proposal for addressing a Wellbecoming relief gap.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     routeDescription: str(),
-    transparencyLevel: str(),
+    proposedBy: str(),
     proposedAt: ts(),
-    isOperatorApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objObservationSignal = defineObject({
-  apiName: "ObservationSignal",
-  displayName: "Observation Signal",
-  pluralDisplayName: "Observation Signals",
-  description: "A structural, aggregate signal ingested from public or cohort-level data sources.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    signalSource: str(),
-    signalType: str(),
-    ingestedAt: ts(),
-    isConsentVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isApproved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -177,20 +207,22 @@ export const objCoverageReport = defineObject({
   apiName: "CoverageReport",
   displayName: "Coverage Report",
   pluralDisplayName: "Coverage Reports",
-  description: "An analytical report summarizing Wellbecoming observation coverage across cohorts.",
+  description: "A generated report summarizing Wellbecoming relief coverage across cohorts.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    reportTitle: str(),
+    reportScope: str(),
     coverageRatio: dbl(),
     generatedAt: ts(),
-    isPublished: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -200,75 +232,67 @@ export const objDatomEmit = defineObject({
   apiName: "DatomEmit",
   displayName: "Datom Emission",
   pluralDisplayName: "Datom Emissions",
-  description: "A control datom emitted by shiori into the KSE mesh for downstream consumption.",
+  description: "A control datom emitted to the KSE mesh for downstream consumption.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     datomTopic: str(),
-    payloadSizeBytes: int(),
     emittedAt: ts(),
-    isAcknowledged: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isEgressPermitted: bool(),
+    payloadSize: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCohortHasReliefGap = defineLink({
-  apiName: "cohortHasReliefGap",
+export const objWellbecomingCohort = defineObject({
+  apiName: "WellbecomingCohort",
+  displayName: "Wellbecoming Cohort",
+  pluralDisplayName: "Wellbecoming Cohorts",
+  description: "A structural cohort grouping used for aggregate Wellbecoming analysis.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    cohortName: str(),
+    populationEstimate: int(),
+    isActive: bool(),
+    lastUpdated: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkCohortObservationSignals = defineLink({
+  apiName: "cohortObservationSignals",
   one: {
     object: objWellbecomingCohort,
     metadata: {
-      apiName: "reliefGaps",
-      displayName: "reliefGaps",
-      pluralDisplayName: "reliefGaps",
+      apiName: "cohort",
+      displayName: "cohort",
+      pluralDisplayName: "cohort",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objReliefGap,
-    metadata: {
-      apiName: "observedCohort",
-      displayName: "observedCohort",
-      pluralDisplayName: "observedCohort",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkReliefGapProposesRoute = defineLink({
-  apiName: "reliefGapProposesRoute",
-  one: {
-    object: objReliefGap,
-    metadata: {
-      apiName: "proposedRoutes",
-      displayName: "proposedRoutes",
-      pluralDisplayName: "proposedRoutes",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objReliefRoute,
-    metadata: {
-      apiName: "originatingGap",
-      displayName: "originatingGap",
-      pluralDisplayName: "originatingGap",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCohortGeneratesSignal = defineLink({
-  apiName: "cohortGeneratesSignal",
-  one: {
-    object: objWellbecomingCohort,
+    object: objObservationSignal,
     metadata: {
       apiName: "observationSignals",
       displayName: "observationSignals",
@@ -276,74 +300,176 @@ export const linkCohortGeneratesSignal = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSignalReliefGaps = defineLink({
+  apiName: "signalReliefGaps",
+  one: {
     object: objObservationSignal,
     metadata: {
-      apiName: "sourceCohort",
-      displayName: "sourceCohort",
-      pluralDisplayName: "sourceCohort",
+      apiName: "signal",
+      displayName: "signal",
+      pluralDisplayName: "signal",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objReliefGap,
+    metadata: {
+      apiName: "reliefGaps",
+      displayName: "reliefGaps",
+      pluralDisplayName: "reliefGaps",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSignalFeedsCoverageReport = defineLink({
-  apiName: "signalFeedsCoverageReport",
+export const linkGapReliefRoutes = defineLink({
+  apiName: "gapReliefRoutes",
   one: {
-    object: objObservationSignal,
+    object: objReliefGap,
     metadata: {
-      apiName: "contributingSignals",
-      displayName: "contributingSignals",
-      pluralDisplayName: "contributingSignals",
+      apiName: "gap",
+      displayName: "gap",
+      pluralDisplayName: "gap",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCoverageReport,
+    object: objReliefRoute,
     metadata: {
-      apiName: "aggregatedReport",
-      displayName: "aggregatedReport",
-      pluralDisplayName: "aggregatedReport",
+      apiName: "reliefRoutes",
+      displayName: "reliefRoutes",
+      pluralDisplayName: "reliefRoutes",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCoverageReportEmitsDatom = defineLink({
-  apiName: "coverageReportEmitsDatom",
+export const linkCohortCoverageReports = defineLink({
+  apiName: "cohortCoverageReports",
   one: {
+    object: objWellbecomingCohort,
+    metadata: {
+      apiName: "cohortViaCohortCoverageReports",
+      displayName: "cohortViaCohortCoverageReports",
+      pluralDisplayName: "cohortViaCohortCoverageReports",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objCoverageReport,
     metadata: {
-      apiName: "emittedDatoms",
-      displayName: "emittedDatoms",
-      pluralDisplayName: "emittedDatoms",
+      apiName: "coverageReports",
+      displayName: "coverageReports",
+      pluralDisplayName: "coverageReports",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkRouteDatomEmissions = defineLink({
+  apiName: "routeDatomEmissions",
+  one: {
+    object: objReliefRoute,
+    metadata: {
+      apiName: "route",
+      displayName: "route",
+      pluralDisplayName: "route",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDatomEmit,
     metadata: {
-      apiName: "sourceReport",
-      displayName: "sourceReport",
-      pluralDisplayName: "sourceReport",
+      apiName: "datomEmissions",
+      displayName: "datomEmissions",
+      pluralDisplayName: "datomEmissions",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "wellbecomingReliefObservatoryToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "wellbecomingReliefObservatoryGovernedRecords",
+      displayName: "wellbecomingReliefObservatoryGovernedRecords",
+      pluralDisplayName: "wellbecomingReliefObservatoryGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objObservationSignal,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "wellbecomingReliefObservatoryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "wellbecomingReliefObservatoryDomainItems",
+      displayName: "wellbecomingReliefObservatoryDomainItems",
+      pluralDisplayName: "wellbecomingReliefObservatoryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objObservationSignal,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionIngestObservationSignal = defineCreateObjectAction({
+  objectType: objObservationSignal,
+  apiName: "ingest-observation-signal",
+  displayName: "Ingest Observation Signal",
+  description: "Ingests a new structural Wellbecoming burden signal from the KSE mesh into the observatory.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    signalSource: reqStr(),
+    cohortLabel: reqStr(),
+    burdenMagnitude: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
 export const actionDetectReliefGap = defineCreateObjectAction({
   objectType: objReliefGap,
   apiName: "detect-relief-gap",
   displayName: "Detect Relief Gap",
-  description: "Identifies and records a structural relief gap from cohort-level Wellbecoming burden analysis.",
+  description: "Analyzes observation signals to identify structural relief gaps within monitored cohorts.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    gapDescription: reqStr(),
-    severityScore: reqDbl(),
+    gapSeverity: reqDbl(),
+    gapDrivers: reqStr(),
     detectedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -357,32 +483,13 @@ export const actionProposeReliefRoute = defineCreateObjectAction({
   objectType: objReliefRoute,
   apiName: "propose-relief-route",
   displayName: "Propose Relief Route",
-  description: "Generates a transparent relief pathway proposal linked to an identified relief gap.",
+  description: "Generates a transparent relief route proposal for a detected gap, subject to operator approval.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     routeDescription: reqStr(),
-    transparencyLevel: reqStr(),
+    proposedBy: reqStr(),
     proposedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionIngestObservationSignal = defineCreateObjectAction({
-  objectType: objObservationSignal,
-  apiName: "ingest-observation-signal",
-  displayName: "Ingest Observation Signal",
-  description: "Records a new aggregate observation signal with consent-gating verification.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    signalSource: reqStr(),
-    signalType: reqStr(),
-    ingestedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -395,11 +502,11 @@ export const actionGenerateCoverageReport = defineCreateObjectAction({
   objectType: objCoverageReport,
   apiName: "generate-coverage-report",
   displayName: "Generate Coverage Report",
-  description: "Compiles observation signals into a coverage report summarizing cohort observation completeness.",
+  description: "Produces a coverage report summarizing relief delivery against observed Wellbecoming burden.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    reportTitle: reqStr(),
+    reportScope: reqStr(),
     coverageRatio: reqDbl(),
     generatedAt: reqTs(),
     egressPermitted: reqBool(),
@@ -414,13 +521,13 @@ export const actionEmitControlDatom = defineCreateObjectAction({
   objectType: objDatomEmit,
   apiName: "emit-control-datom",
   displayName: "Emit Control Datom",
-  description: "Emits a control datom into the KSE mesh topic for downstream Kotoba mesh consumption.",
+  description: "Emits a control datom to the KSE mesh for downstream actor consumption.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     datomTopic: reqStr(),
-    payloadSizeBytes: reqInt(),
     emittedAt: reqTs(),
+    isEgressPermitted: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

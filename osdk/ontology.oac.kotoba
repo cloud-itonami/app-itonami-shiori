@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.shioriwellbecomingrelief.ontology
+(ontology cloud.itonami.wellbecomingreliefobservatory.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-shiori")
-  (:iri-base "https://itonami.cloud/ns/shiori-wellbecoming-relief#")
+  (:iri-base "https://itonami.cloud/ns/wellbecoming-relief-observatory#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :shiori-wellbecoming-relief/WellbecomingCohort
+  (class :wellbecoming-relief-observatory/ObservationSignal
     (:extends [:kotoba/Resource])
-    (:implements [:shiori-wellbecoming-relief/DomainGovernedArtifact])
-    (:primary-key :shiori-wellbecoming-relief/entityId)
-    (:required [:shiori-wellbecoming-relief/entityId :shiori-wellbecoming-relief/cohortLabel :shiori-wellbecoming-relief/populationSize :shiori-wellbecoming-relief/observationWindowStart :shiori-wellbecoming-relief/observationWindowEnd :shiori-wellbecoming-relief/isConsentGated])
-    (:invariant "Must be computed at cohort granularity only; no individual-level affect or mood profiling is permitted.")
-    (:meaning "Structural aggregate measure of Wellbecoming deficit within a cohort"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wellbecoming-relief-observatory/entityId)
+    (:required [:wellbecoming-relief-observatory/entityId :wellbecoming-relief-observatory/signalSource :wellbecoming-relief-observatory/cohortLabel :wellbecoming-relief-observatory/burdenMagnitude :wellbecoming-relief-observatory/observedAt :wellbecoming-relief-observatory/isConsentGated])
+    (:invariant "Must never reference individual mood or affect profiles; only cohort-level structural patterns are permitted.")
+    (:meaning "structural-observation"))
 
-  (class :shiori-wellbecoming-relief/ReliefGap
+  (class :wellbecoming-relief-observatory/ReliefGap
     (:extends [:kotoba/Resource])
-    (:implements [:shiori-wellbecoming-relief/DomainGovernedArtifact])
-    (:primary-key :shiori-wellbecoming-relief/entityId)
-    (:required [:shiori-wellbecoming-relief/entityId :shiori-wellbecoming-relief/gapDescription :shiori-wellbecoming-relief/severityScore :shiori-wellbecoming-relief/detectedAt :shiori-wellbecoming-relief/isResolved])
-    (:invariant "Every ReliefRoute must carry a transparencyLevel and cannot be delivered as a covert intervention.")
-    (:meaning "Governance constraint ensuring relief routes are publicly inspectable and non-covert"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wellbecoming-relief-observatory/entityId)
+    (:required [:wellbecoming-relief-observatory/entityId :wellbecoming-relief-observatory/gapSeverity :wellbecoming-relief-observatory/gapDrivers :wellbecoming-relief-observatory/detectedAt :wellbecoming-relief-observatory/isResolved])
+    (:invariant "All relief routes must be transparent and operator-gated; no covert intervention is permitted.")
+    (:meaning "governance-constraint"))
 
-  (class :shiori-wellbecoming-relief/ReliefRoute
+  (class :wellbecoming-relief-observatory/ReliefRoute
     (:extends [:kotoba/Resource])
-    (:implements [:shiori-wellbecoming-relief/DomainGovernedArtifact])
-    (:primary-key :shiori-wellbecoming-relief/entityId)
-    (:required [:shiori-wellbecoming-relief/entityId :shiori-wellbecoming-relief/routeDescription :shiori-wellbecoming-relief/transparencyLevel :shiori-wellbecoming-relief/proposedAt :shiori-wellbecoming-relief/isOperatorApproved])
-    (:invariant "No ObservationSignal may be ingested without isConsentVerified=true; routing requires operator approval.")
-    (:meaning "Consent and operator-gating boundary for live ingest and routing"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wellbecoming-relief-observatory/entityId)
+    (:required [:wellbecoming-relief-observatory/entityId :wellbecoming-relief-observatory/routeDescription :wellbecoming-relief-observatory/proposedBy :wellbecoming-relief-observatory/proposedAt :wellbecoming-relief-observatory/isApproved])
+    (:invariant "Live ingest and routing remain consent-, Council-, and operator-gated; no bypass is allowed.")
+    (:meaning "admission-control"))
 
-  (class :shiori-wellbecoming-relief/ObservationSignal
+  (class :wellbecoming-relief-observatory/CoverageReport
     (:extends [:kotoba/Resource])
-    (:implements [:shiori-wellbecoming-relief/DomainGovernedArtifact])
-    (:primary-key :shiori-wellbecoming-relief/entityId)
-    (:required [:shiori-wellbecoming-relief/entityId :shiori-wellbecoming-relief/signalSource :shiori-wellbecoming-relief/signalType :shiori-wellbecoming-relief/ingestedAt :shiori-wellbecoming-relief/isConsentVerified])
-    (:invariant "Shiori may describe structural patterns and propose relief routes but cannot diagnose, rank, or blame a named target.")
-    (:meaning "Architectural boundary defining shiori as an observation organ within the Tamaki organism"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wellbecoming-relief-observatory/entityId)
+    (:required [:wellbecoming-relief-observatory/entityId :wellbecoming-relief-observatory/reportScope :wellbecoming-relief-observatory/coverageRatio :wellbecoming-relief-observatory/generatedAt])
+    (:invariant "Egress is governed by Green-Cross ADR-2608130100; egressPermitted must be explicitly set before emission.")
+    (:meaning "security-boundary"))
 
-  (class :shiori-wellbecoming-relief/CoverageReport
+  (class :wellbecoming-relief-observatory/DatomEmit
     (:extends [:kotoba/Resource])
-    (:implements [:shiori-wellbecoming-relief/DomainGovernedArtifact])
-    (:primary-key :shiori-wellbecoming-relief/entityId)
-    (:required [:shiori-wellbecoming-relief/entityId :shiori-wellbecoming-relief/reportTitle :shiori-wellbecoming-relief/coverageRatio :shiori-wellbecoming-relief/generatedAt :shiori-wellbecoming-relief/isPublished])
-    (:invariant "Datoms must target the topic etzhayyim/actor/shiori and require :cap/kqe capability.")
-    (:meaning "Control-plane datom emitted via KSE for Kotoba mesh orchestration"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wellbecoming-relief-observatory/entityId)
+    (:required [:wellbecoming-relief-observatory/entityId :wellbecoming-relief-observatory/datomTopic :wellbecoming-relief-observatory/emittedAt :wellbecoming-relief-observatory/isEgressPermitted :wellbecoming-relief-observatory/payloadSize])
+    (:invariant "All analysis operates at cohort granularity; individual ranking or diagnosis is structurally prohibited.")
+    (:meaning "data-modeling"))
 
-  (class :shiori-wellbecoming-relief/DatomEmit
+  (class :wellbecoming-relief-observatory/WellbecomingCohort
     (:extends [:kotoba/Resource])
-    (:implements [:shiori-wellbecoming-relief/DomainGovernedArtifact])
-    (:primary-key :shiori-wellbecoming-relief/entityId)
-    (:required [:shiori-wellbecoming-relief/entityId :shiori-wellbecoming-relief/datomTopic :shiori-wellbecoming-relief/payloadSizeBytes :shiori-wellbecoming-relief/emittedAt :shiori-wellbecoming-relief/isAcknowledged])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wellbecoming-relief-observatory/entityId)
+    (:required [:wellbecoming-relief-observatory/entityId :wellbecoming-relief-observatory/cohortName :wellbecoming-relief-observatory/populationEstimate :wellbecoming-relief-observatory/isActive :wellbecoming-relief-observatory/lastUpdated])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A control datom emitted by shiori into the KSE mesh for downstream consumption."))
+    (:meaning "A structural cohort grouping used for aggregate Wellbecoming analysis."))
 
-  (relation :shiori-wellbecoming-relief/cohortHasReliefGap
-    (:from :shiori-wellbecoming-relief/WellbecomingCohort)
-    (:to :shiori-wellbecoming-relief/ReliefGap)
-    (:foreign-key :shiori-wellbecoming-relief/entityId))
+  (relation :wellbecoming-relief-observatory/cohortObservationSignals
+    (:from :wellbecoming-relief-observatory/WellbecomingCohort)
+    (:to :wellbecoming-relief-observatory/ObservationSignal)
+    (:foreign-key :wellbecoming-relief-observatory/entityId))
 
-  (relation :shiori-wellbecoming-relief/reliefGapProposesRoute
-    (:from :shiori-wellbecoming-relief/ReliefGap)
-    (:to :shiori-wellbecoming-relief/ReliefRoute)
-    (:foreign-key :shiori-wellbecoming-relief/entityId))
+  (relation :wellbecoming-relief-observatory/signalReliefGaps
+    (:from :wellbecoming-relief-observatory/ObservationSignal)
+    (:to :wellbecoming-relief-observatory/ReliefGap)
+    (:foreign-key :wellbecoming-relief-observatory/entityId))
 
-  (relation :shiori-wellbecoming-relief/cohortGeneratesSignal
-    (:from :shiori-wellbecoming-relief/WellbecomingCohort)
-    (:to :shiori-wellbecoming-relief/ObservationSignal)
-    (:foreign-key :shiori-wellbecoming-relief/entityId))
+  (relation :wellbecoming-relief-observatory/gapReliefRoutes
+    (:from :wellbecoming-relief-observatory/ReliefGap)
+    (:to :wellbecoming-relief-observatory/ReliefRoute)
+    (:foreign-key :wellbecoming-relief-observatory/entityId))
 
-  (relation :shiori-wellbecoming-relief/signalFeedsCoverageReport
-    (:from :shiori-wellbecoming-relief/ObservationSignal)
-    (:to :shiori-wellbecoming-relief/CoverageReport)
-    (:foreign-key :shiori-wellbecoming-relief/entityId))
+  (relation :wellbecoming-relief-observatory/cohortCoverageReports
+    (:from :wellbecoming-relief-observatory/WellbecomingCohort)
+    (:to :wellbecoming-relief-observatory/CoverageReport)
+    (:foreign-key :wellbecoming-relief-observatory/entityId))
 
-  (relation :shiori-wellbecoming-relief/coverageReportEmitsDatom
-    (:from :shiori-wellbecoming-relief/CoverageReport)
-    (:to :shiori-wellbecoming-relief/DatomEmit)
-    (:foreign-key :shiori-wellbecoming-relief/entityId))
+  (relation :wellbecoming-relief-observatory/routeDatomEmissions
+    (:from :wellbecoming-relief-observatory/ReliefRoute)
+    (:to :wellbecoming-relief-observatory/DatomEmit)
+    (:foreign-key :wellbecoming-relief-observatory/entityId))
 
-  (action :shiori-wellbecoming-relief/detect-relief-gap
-    (:target :shiori-wellbecoming-relief/ReliefGap)
+  (cross-relation :wellbecoming-relief-observatory/wellbecomingReliefObservatoryToRepositoryAnchor
+    (:from :wellbecoming-relief-observatory/ObservationSignal)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :wellbecoming-relief-observatory/repositoryAnchorId))
+
+  (cross-relation :wellbecoming-relief-observatory/wellbecomingReliefObservatoryToCanonicalParent
+    (:from :wellbecoming-relief-observatory/ObservationSignal)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :wellbecoming-relief-observatory/canonicalTargetId))
+
+  (action :wellbecoming-relief-observatory/ingest-observation-signal
+    (:target :wellbecoming-relief-observatory/ObservationSignal)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Identifies and records a structural relief gap from cohort-level Wellbecoming burden analysis."))
+    (:meaning "Ingests a new structural Wellbecoming burden signal from the KSE mesh into the observatory."))
 
-  (action :shiori-wellbecoming-relief/propose-relief-route
-    (:target :shiori-wellbecoming-relief/ReliefRoute)
+  (action :wellbecoming-relief-observatory/detect-relief-gap
+    (:target :wellbecoming-relief-observatory/ReliefGap)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generates a transparent relief pathway proposal linked to an identified relief gap."))
+    (:meaning "Analyzes observation signals to identify structural relief gaps within monitored cohorts."))
 
-  (action :shiori-wellbecoming-relief/ingest-observation-signal
-    (:target :shiori-wellbecoming-relief/ObservationSignal)
+  (action :wellbecoming-relief-observatory/propose-relief-route
+    (:target :wellbecoming-relief-observatory/ReliefRoute)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records a new aggregate observation signal with consent-gating verification."))
+    (:meaning "Generates a transparent relief route proposal for a detected gap, subject to operator approval."))
 
-  (action :shiori-wellbecoming-relief/generate-coverage-report
-    (:target :shiori-wellbecoming-relief/CoverageReport)
+  (action :wellbecoming-relief-observatory/generate-coverage-report
+    (:target :wellbecoming-relief-observatory/CoverageReport)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Compiles observation signals into a coverage report summarizing cohort observation completeness."))
+    (:meaning "Produces a coverage report summarizing relief delivery against observed Wellbecoming burden."))
 
-  (action :shiori-wellbecoming-relief/emit-control-datom
-    (:target :shiori-wellbecoming-relief/DatomEmit)
+  (action :wellbecoming-relief-observatory/emit-control-datom
+    (:target :wellbecoming-relief-observatory/DatomEmit)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Emits a control datom into the KSE mesh topic for downstream Kotoba mesh consumption."))
+    (:meaning "Emits a control datom to the KSE mesh for downstream actor consumption."))
 
 )

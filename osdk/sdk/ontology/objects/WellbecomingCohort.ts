@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ReliefGap } from './ReliefGap.js';
 import type { ObservationSignal } from './ObservationSignal.js';
+import type { CoverageReport } from './CoverageReport.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +18,39 @@ import type {
 
 export namespace WellbecomingCohort {
   export type PropertyKeys =
-    | 'cohortLabel'
+    | 'canonicalTargetId'
+    | 'cohortName'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isConsentGated'
-    | 'observationWindowEnd'
-    | 'observationWindowStart'
-    | 'populationSize'
+    | 'isActive'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'populationEstimate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly observationSignals: ObservationSignal.ObjectSet;
-    readonly reliefGaps: ReliefGap.ObjectSet;
+    readonly cohort: ObservationSignal.ObjectSet;
+    readonly cohortViaCohortCoverageReports: CoverageReport.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CohortLabel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cohortLabel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CohortName'
+     */
+    readonly cohortName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +84,33 @@ export namespace WellbecomingCohort {
     /**
      *   property status: active
      *
-     *   display name: 'IsConsentGated'
+     *   display name: 'IsActive'
      */
-    readonly isConsentGated: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationWindowEnd'
+     *   display name: 'LastUpdated'
      */
-    readonly observationWindowEnd: $PropType['timestamp'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationWindowStart'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly observationWindowStart: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PopulationSize'
+     *   display name: 'PopulationEstimate'
      */
-    readonly populationSize: $PropType['integer'] | undefined;
+    readonly populationEstimate: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface WellbecomingCohort extends $ObjectTypeDefinition {
     strictProps: WellbecomingCohort.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WellbecomingCohort';
-    description: 'A structural cohort group observed for aggregate Wellbecoming burden patterns.';
+    description: 'A structural cohort grouping used for aggregate Wellbecoming analysis.';
     displayName: 'Wellbecoming Cohort';
     icon: {
       type: 'blueprint';
@@ -148,14 +162,14 @@ export interface WellbecomingCohort extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      observationSignals: $ObjectMetadata.Link<ObservationSignal, true>;
-      reliefGaps: $ObjectMetadata.Link<ReliefGap, true>;
+      cohort: $ObjectMetadata.Link<ObservationSignal, true>;
+      cohortViaCohortCoverageReports: $ObjectMetadata.Link<CoverageReport, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +178,15 @@ export interface WellbecomingCohort extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CohortLabel'
+       *   display name: 'CanonicalTargetId'
        */
-      cohortLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CohortName'
+       */
+      cohortName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +220,33 @@ export interface WellbecomingCohort extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsConsentGated'
+       *   display name: 'IsActive'
        */
-      isConsentGated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationWindowEnd'
+       *   display name: 'LastUpdated'
        */
-      observationWindowEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationWindowStart'
+       *   display name: 'OntologyVerificationState'
        */
-      observationWindowStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PopulationSize'
+       *   display name: 'PopulationEstimate'
        */
-      populationSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      populationEstimate: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
