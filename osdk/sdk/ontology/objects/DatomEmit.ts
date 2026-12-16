@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CoverageReport } from './CoverageReport.js';
+import type { ReliefRoute } from './ReliefRoute.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,6 +17,7 @@ import type {
 
 export namespace DatomEmit {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'datomTopic'
     | 'egressPermitted'
@@ -24,16 +25,24 @@ export namespace DatomEmit {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAcknowledged'
-    | 'payloadSizeBytes'
+    | 'isEgressPermitted'
+    | 'ontologyVerificationState'
+    | 'payloadSize'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceReport: $SingleLinkAccessor<CoverageReport>;
+    readonly datomEmissions: $SingleLinkAccessor<ReliefRoute>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +88,27 @@ export namespace DatomEmit {
     /**
      *   property status: active
      *
-     *   display name: 'IsAcknowledged'
+     *   display name: 'IsEgressPermitted'
      */
-    readonly isAcknowledged: $PropType['boolean'] | undefined;
+    readonly isEgressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PayloadSizeBytes'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly payloadSizeBytes: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PayloadSize'
+     */
+    readonly payloadSize: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface DatomEmit extends $ObjectTypeDefinition {
     strictProps: DatomEmit.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DatomEmit';
-    description: 'A control datom emitted by shiori into the KSE mesh for downstream consumption.';
+    description: 'A control datom emitted to the KSE mesh for downstream consumption.';
     displayName: 'Datom Emission';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface DatomEmit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceReport: $ObjectMetadata.Link<CoverageReport, false>;
+      datomEmissions: $ObjectMetadata.Link<ReliefRoute, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +223,27 @@ export interface DatomEmit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAcknowledged'
+       *   display name: 'IsEgressPermitted'
        */
-      isAcknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEgressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayloadSizeBytes'
+       *   display name: 'OntologyVerificationState'
        */
-      payloadSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PayloadSize'
+       */
+      payloadSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

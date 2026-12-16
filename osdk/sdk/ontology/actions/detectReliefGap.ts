@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace detectReliefGap {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +47,17 @@ export namespace detectReliefGap {
       nullable: false;
       type: 'string';
     };
-    gapDescription: {
-      displayName: 'GapDescription';
+    gapDrivers: {
+      displayName: 'GapDrivers';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    gapSeverity: {
+      displayName: 'GapSeverity';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -59,11 +71,17 @@ export namespace detectReliefGap {
       nullable: true;
       type: 'boolean';
     };
-    severityScore: {
-      displayName: 'SeverityScore';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,11 @@ export namespace detectReliefGap {
   };
 
   /**
-   * Identifies and records a structural relief gap from cohort-level Wellbecoming burden analysis.
+   * Analyzes observation signals to identify structural relief gaps within monitored cohorts.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly detectedAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -93,13 +113,17 @@ export namespace detectReliefGap {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gapDescription: ActionParam.PrimitiveType<'string'>;
+    readonly gapDrivers: ActionParam.PrimitiveType<'string'>;
+
+    readonly gapSeverity: ActionParam.PrimitiveType<'double'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly severityScore: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace detectReliefGap {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Identifies and records a structural relief gap from cohort-level Wellbecoming burden analysis.
+     * Analyzes observation signals to identify structural relief gaps within monitored cohorts.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: detectReliefGap.Params,
@@ -124,28 +148,31 @@ export namespace detectReliefGap {
 }
 
 /**
- * Identifies and records a structural relief gap from cohort-level Wellbecoming burden analysis.
+ * Analyzes observation signals to identify structural relief gaps within monitored cohorts.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} detectedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} gapDescription
+ * @param {ActionParam.PrimitiveType<"string">} gapDrivers
+ * @param {ActionParam.PrimitiveType<"double">} gapSeverity
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
- * @param {ActionParam.PrimitiveType<"double">} severityScore
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface detectReliefGap extends ActionDefinition<detectReliefGap.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'detectReliefGap';
-    description: 'Identifies and records a structural relief gap from cohort-level Wellbecoming burden analysis.';
+    description: 'Analyzes observation signals to identify structural relief gaps within monitored cohorts.';
     displayName: 'Detect Relief Gap';
     modifiedEntities: {
       ReliefGap: {

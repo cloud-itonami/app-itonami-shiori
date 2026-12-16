@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WellbecomingCohort } from './WellbecomingCohort.js';
+import type { ObservationSignal } from './ObservationSignal.js';
 import type { ReliefRoute } from './ReliefRoute.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,24 +18,33 @@ import type {
 
 export namespace ReliefGap {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'detectedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'gapDescription'
+    | 'gapDrivers'
+    | 'gapSeverity'
     | 'governanceStatus'
     | 'isResolved'
-    | 'severityScore'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly observedCohort: $SingleLinkAccessor<WellbecomingCohort>;
-    readonly proposedRoutes: ReliefRoute.ObjectSet;
+    readonly gap: ReliefRoute.ObjectSet;
+    readonly reliefGaps: $SingleLinkAccessor<ObservationSignal>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,9 +78,15 @@ export namespace ReliefGap {
     /**
      *   property status: active
      *
-     *   display name: 'GapDescription'
+     *   display name: 'GapDrivers'
      */
-    readonly gapDescription: $PropType['string'] | undefined;
+    readonly gapDrivers: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GapSeverity'
+     */
+    readonly gapSeverity: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +102,15 @@ export namespace ReliefGap {
     /**
      *   property status: active
      *
-     *   display name: 'SeverityScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly severityScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +153,7 @@ export interface ReliefGap extends $ObjectTypeDefinition {
     strictProps: ReliefGap.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReliefGap';
-    description: 'A structural gap in Wellbecoming relief identified through cohort-level analysis.';
+    description: 'A detected structural gap where Wellbecoming relief is insufficient relative to observed burden.';
     displayName: 'Relief Gap';
     icon: {
       type: 'blueprint';
@@ -141,19 +162,25 @@ export interface ReliefGap extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      observedCohort: $ObjectMetadata.Link<WellbecomingCohort, false>;
-      proposedRoutes: $ObjectMetadata.Link<ReliefRoute, true>;
+      gap: $ObjectMetadata.Link<ReliefRoute, true>;
+      reliefGaps: $ObjectMetadata.Link<ObservationSignal, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,9 +214,15 @@ export interface ReliefGap extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GapDescription'
+       *   display name: 'GapDrivers'
        */
-      gapDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      gapDrivers: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GapSeverity'
+       */
+      gapSeverity: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +238,15 @@ export interface ReliefGap extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SeverityScore'
+       *   display name: 'OntologyVerificationState'
        */
-      severityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

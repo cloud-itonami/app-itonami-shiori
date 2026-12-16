@@ -2,7 +2,7 @@
   "actionTypes": {
     "detect-relief-gap": {
       "apiName": "detect-relief-gap",
-      "description": "Identifies and records a structural relief gap from cohort-level Wellbecoming burden analysis.",
+      "description": "Analyzes observation signals to identify structural relief gaps within monitored cohorts.",
       "displayName": "Detect Relief Gap",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -74,12 +83,21 @@
             }
           }
         },
-        "gapDescription": {
+        "gapDrivers": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GapDescription",
+          "displayName": "GapDrivers",
+          "required": true,
+          "typeClasses": []
+        },
+        "gapSeverity": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "GapSeverity",
           "required": true,
           "typeClasses": []
         },
@@ -127,13 +145,22 @@
           "required": false,
           "typeClasses": []
         },
-        "severityScore": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SeverityScore",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +187,7 @@
     },
     "emit-control-datom": {
       "apiName": "emit-control-datom",
-      "description": "Emits a control datom into the KSE mesh topic for downstream Kotoba mesh consumption.",
+      "description": "Emits a control datom to the KSE mesh for downstream actor consumption.",
       "displayName": "Emit Control Datom",
       "operations": [
         {
@@ -169,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -276,22 +312,40 @@
             }
           }
         },
-        "isAcknowledged": {
+        "isEgressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAcknowledged",
+          "displayName": "IsEgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "payloadSizeBytes": {
+        "payloadSize": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "PayloadSizeBytes",
-          "required": true,
+          "displayName": "PayloadSize",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -318,7 +372,7 @@
     },
     "generate-coverage-report": {
       "apiName": "generate-coverage-report",
-      "description": "Compiles observation signals into a coverage report summarizing cohort observation completeness.",
+      "description": "Produces a coverage report summarizing relief delivery against observed Wellbecoming burden.",
       "displayName": "Generate Coverage Report",
       "operations": [
         {
@@ -327,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "coverageRatio": {
           "dataType": {
             "type": "double"
@@ -434,22 +497,31 @@
             }
           }
         },
-        "isPublished": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsPublished",
-          "required": false,
-          "typeClasses": []
-        },
-        "reportTitle": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReportTitle",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReportScope",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -476,7 +548,7 @@
     },
     "ingest-observation-signal": {
       "apiName": "ingest-observation-signal",
-      "description": "Records a new aggregate observation signal with consent-gating verification.",
+      "description": "Ingests a new structural Wellbecoming burden signal from the KSE mesh into the observatory.",
       "displayName": "Ingest Observation Signal",
       "operations": [
         {
@@ -485,6 +557,33 @@
         }
       ],
       "parameters": {
+        "burdenMagnitude": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "BurdenMagnitude",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cohortLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CohortLabel",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -574,21 +673,39 @@
             }
           }
         },
-        "ingestedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "IngestedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "isConsentVerified": {
+        "isConsentGated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsConsentVerified",
+          "displayName": "IsConsentGated",
+          "required": false,
+          "typeClasses": []
+        },
+        "observedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ObservedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -598,15 +715,6 @@
           },
           "description": "",
           "displayName": "SignalSource",
-          "required": true,
-          "typeClasses": []
-        },
-        "signalType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SignalType",
           "required": true,
           "typeClasses": []
         },
@@ -634,7 +742,7 @@
     },
     "propose-relief-route": {
       "apiName": "propose-relief-route",
-      "description": "Generates a transparent relief pathway proposal linked to an identified relief gap.",
+      "description": "Generates a transparent relief route proposal for a detected gap, subject to operator approval.",
       "displayName": "Propose Relief Route",
       "operations": [
         {
@@ -643,6 +751,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -732,12 +849,21 @@
             }
           }
         },
-        "isOperatorApproved": {
+        "isApproved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsOperatorApproved",
+          "displayName": "IsApproved",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -750,21 +876,30 @@
           "required": true,
           "typeClasses": []
         },
+        "proposedBy": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProposedBy",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "routeDescription": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "RouteDescription",
-          "required": true,
-          "typeClasses": []
-        },
-        "transparencyLevel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TransparencyLevel",
           "required": true,
           "typeClasses": []
         },
@@ -793,117 +928,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-shiori under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CoverageReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,20 +1039,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "aggregatedReport",
+          "apiName": "coverageReports",
           "cardinality": "ONE",
-          "displayName": "aggregatedReport",
+          "displayName": "coverageReports",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ObservationSignal.signal-feeds-coverage-report.CoverageReport",
-          "objectTypeApiName": "ObservationSignal",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "emittedDatoms",
-          "cardinality": "MANY",
-          "displayName": "emittedDatoms",
-          "linkTypeRid": "ri.CoverageReport.coverage-report-emits-datom.DatomEmit",
-          "objectTypeApiName": "DatomEmit",
+          "linkTypeRid": "ri.WellbecomingCohort.cohort-coverage-reports.CoverageReport",
+          "objectTypeApiName": "WellbecomingCohort",
           "status": "ACTIVE"
         }
       ],
@@ -933,7 +1052,7 @@
         "aliases": [],
         "apiName": "CoverageReport",
         "datasources": [],
-        "description": "An analytical report summarizing Wellbecoming observation coverage across cohorts.",
+        "description": "A generated report summarizing Wellbecoming relief coverage across cohorts.",
         "displayName": "Coverage Report",
         "icon": {
           "color": "#2D72D2",
@@ -943,6 +1062,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoverageReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "coverageRatio": {
             "dataType": {
               "type": "double"
@@ -1027,24 +1158,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.CoverageReport.isPublished",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoverageReport.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportTitle": {
+          "reportScope": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportTitle",
-            "rid": "ri.CoverageReport.reportTitle",
+            "displayName": "ReportScope",
+            "rid": "ri.CoverageReport.reportScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoverageReport.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1085,7 +1228,7 @@
     "DatomEmit": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1094,12 +1237,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceReport",
+          "apiName": "datomEmissions",
           "cardinality": "ONE",
-          "displayName": "sourceReport",
+          "displayName": "datomEmissions",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CoverageReport.coverage-report-emits-datom.DatomEmit",
-          "objectTypeApiName": "CoverageReport",
+          "linkTypeRid": "ri.ReliefRoute.route-datom-emissions.DatomEmit",
+          "objectTypeApiName": "ReliefRoute",
           "status": "ACTIVE"
         }
       ],
@@ -1107,7 +1250,7 @@
         "aliases": [],
         "apiName": "DatomEmit",
         "datasources": [],
-        "description": "A control datom emitted by shiori into the KSE mesh for downstream consumption.",
+        "description": "A control datom emitted to the KSE mesh for downstream consumption.",
         "displayName": "Datom Emission",
         "icon": {
           "color": "#2D72D2",
@@ -1117,6 +1260,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DatomEmit.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1201,24 +1356,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAcknowledged": {
+          "isEgressPermitted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAcknowledged",
-            "rid": "ri.DatomEmit.isAcknowledged",
+            "displayName": "IsEgressPermitted",
+            "rid": "ri.DatomEmit.isEgressPermitted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadSizeBytes": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DatomEmit.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "payloadSize": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "PayloadSizeBytes",
-            "rid": "ri.DatomEmit.payloadSizeBytes",
+            "displayName": "PayloadSize",
+            "rid": "ri.DatomEmit.payloadSize",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DatomEmit.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1259,7 +1438,7 @@
     "ObservationSignal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1268,20 +1447,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceCohort",
+          "apiName": "observationSignals",
           "cardinality": "ONE",
-          "displayName": "sourceCohort",
+          "displayName": "observationSignals",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WellbecomingCohort.cohort-generates-signal.ObservationSignal",
+          "linkTypeRid": "ri.WellbecomingCohort.cohort-observation-signals.ObservationSignal",
           "objectTypeApiName": "WellbecomingCohort",
           "status": "ACTIVE"
         },
         {
-          "apiName": "contributingSignals",
+          "apiName": "signal",
           "cardinality": "MANY",
-          "displayName": "contributingSignals",
-          "linkTypeRid": "ri.ObservationSignal.signal-feeds-coverage-report.CoverageReport",
-          "objectTypeApiName": "CoverageReport",
+          "displayName": "signal",
+          "linkTypeRid": "ri.ObservationSignal.signal-relief-gaps.ReliefGap",
+          "objectTypeApiName": "ReliefGap",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.wellbecoming-relief-observatory-to-repository-anchor.ObservationSignal",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.wellbecoming-relief-observatory-to-canonical-parent.ObservationSignal",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1289,7 +1486,7 @@
         "aliases": [],
         "apiName": "ObservationSignal",
         "datasources": [],
-        "description": "A structural, aggregate signal ingested from public or cohort-level data sources.",
+        "description": "A public, structural, cohort-level Wellbecoming burden signal ingested from the KSE mesh.",
         "displayName": "Observation Signal",
         "icon": {
           "color": "#2D72D2",
@@ -1299,6 +1496,42 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "burdenMagnitude": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "BurdenMagnitude",
+            "rid": "ri.ObservationSignal.burdenMagnitude",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ObservationSignal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cohortLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CohortLabel",
+            "rid": "ri.ObservationSignal.cohortLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1359,24 +1592,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ingestedAt": {
+          "isConsentGated": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "IngestedAt",
-            "rid": "ri.ObservationSignal.ingestedAt",
+            "displayName": "IsConsentGated",
+            "rid": "ri.ObservationSignal.isConsentGated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isConsentVerified": {
+          "observedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsConsentVerified",
-            "rid": "ri.ObservationSignal.isConsentVerified",
+            "displayName": "ObservedAt",
+            "rid": "ri.ObservationSignal.observedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ObservationSignal.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ObservationSignal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1389,18 +1646,6 @@
             },
             "displayName": "SignalSource",
             "rid": "ri.ObservationSignal.signalSource",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "signalType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SignalType",
-            "rid": "ri.ObservationSignal.signalType",
             "status": {
               "type": "active"
             },
@@ -1441,7 +1686,7 @@
     "ReliefGap": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1450,19 +1695,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "observedCohort",
+          "apiName": "reliefGaps",
           "cardinality": "ONE",
-          "displayName": "observedCohort",
+          "displayName": "reliefGaps",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WellbecomingCohort.cohort-has-relief-gap.ReliefGap",
-          "objectTypeApiName": "WellbecomingCohort",
+          "linkTypeRid": "ri.ObservationSignal.signal-relief-gaps.ReliefGap",
+          "objectTypeApiName": "ObservationSignal",
           "status": "ACTIVE"
         },
         {
-          "apiName": "proposedRoutes",
+          "apiName": "gap",
           "cardinality": "MANY",
-          "displayName": "proposedRoutes",
-          "linkTypeRid": "ri.ReliefGap.relief-gap-proposes-route.ReliefRoute",
+          "displayName": "gap",
+          "linkTypeRid": "ri.ReliefGap.gap-relief-routes.ReliefRoute",
           "objectTypeApiName": "ReliefRoute",
           "status": "ACTIVE"
         }
@@ -1471,7 +1716,7 @@
         "aliases": [],
         "apiName": "ReliefGap",
         "datasources": [],
-        "description": "A structural gap in Wellbecoming relief identified through cohort-level analysis.",
+        "description": "A detected structural gap where Wellbecoming relief is insufficient relative to observed burden.",
         "displayName": "Relief Gap",
         "icon": {
           "color": "#2D72D2",
@@ -1481,6 +1726,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReliefGap.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1541,12 +1798,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gapDescription": {
+          "gapDrivers": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GapDescription",
-            "rid": "ri.ReliefGap.gapDescription",
+            "displayName": "GapDrivers",
+            "rid": "ri.ReliefGap.gapDrivers",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "gapSeverity": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "GapSeverity",
+            "rid": "ri.ReliefGap.gapSeverity",
             "status": {
               "type": "active"
             },
@@ -1577,12 +1846,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severityScore": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "SeverityScore",
-            "rid": "ri.ReliefGap.severityScore",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReliefGap.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReliefGap.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1623,7 +1904,7 @@
     "ReliefRoute": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1632,12 +1913,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "originatingGap",
+          "apiName": "reliefRoutes",
           "cardinality": "ONE",
-          "displayName": "originatingGap",
+          "displayName": "reliefRoutes",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ReliefGap.relief-gap-proposes-route.ReliefRoute",
+          "linkTypeRid": "ri.ReliefGap.gap-relief-routes.ReliefRoute",
           "objectTypeApiName": "ReliefGap",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "route",
+          "cardinality": "MANY",
+          "displayName": "route",
+          "linkTypeRid": "ri.ReliefRoute.route-datom-emissions.DatomEmit",
+          "objectTypeApiName": "DatomEmit",
           "status": "ACTIVE"
         }
       ],
@@ -1645,7 +1934,7 @@
         "aliases": [],
         "apiName": "ReliefRoute",
         "datasources": [],
-        "description": "A transparent, proposed relief pathway derived from observed Wellbecoming burdens.",
+        "description": "A transparent, operator-gated proposal for addressing a Wellbecoming relief gap.",
         "displayName": "Relief Route",
         "icon": {
           "color": "#2D72D2",
@@ -1655,6 +1944,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReliefRoute.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1715,12 +2016,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOperatorApproved": {
+          "isApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsOperatorApproved",
-            "rid": "ri.ReliefRoute.isOperatorApproved",
+            "displayName": "IsApproved",
+            "rid": "ri.ReliefRoute.isApproved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReliefRoute.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1739,24 +2052,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routeDescription": {
+          "proposedBy": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RouteDescription",
-            "rid": "ri.ReliefRoute.routeDescription",
+            "displayName": "ProposedBy",
+            "rid": "ri.ReliefRoute.proposedBy",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "transparencyLevel": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TransparencyLevel",
-            "rid": "ri.ReliefRoute.transparencyLevel",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReliefRoute.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "routeDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RouteDescription",
+            "rid": "ri.ReliefRoute.routeDescription",
             "status": {
               "type": "active"
             },
@@ -1797,7 +2122,7 @@
     "WellbecomingCohort": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1806,19 +2131,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "reliefGaps",
+          "apiName": "cohort",
           "cardinality": "MANY",
-          "displayName": "reliefGaps",
-          "linkTypeRid": "ri.WellbecomingCohort.cohort-has-relief-gap.ReliefGap",
-          "objectTypeApiName": "ReliefGap",
+          "displayName": "cohort",
+          "linkTypeRid": "ri.WellbecomingCohort.cohort-observation-signals.ObservationSignal",
+          "objectTypeApiName": "ObservationSignal",
           "status": "ACTIVE"
         },
         {
-          "apiName": "observationSignals",
+          "apiName": "cohortViaCohortCoverageReports",
           "cardinality": "MANY",
-          "displayName": "observationSignals",
-          "linkTypeRid": "ri.WellbecomingCohort.cohort-generates-signal.ObservationSignal",
-          "objectTypeApiName": "ObservationSignal",
+          "displayName": "cohortViaCohortCoverageReports",
+          "linkTypeRid": "ri.WellbecomingCohort.cohort-coverage-reports.CoverageReport",
+          "objectTypeApiName": "CoverageReport",
           "status": "ACTIVE"
         }
       ],
@@ -1826,7 +2151,7 @@
         "aliases": [],
         "apiName": "WellbecomingCohort",
         "datasources": [],
-        "description": "A structural cohort group observed for aggregate Wellbecoming burden patterns.",
+        "description": "A structural cohort grouping used for aggregate Wellbecoming analysis.",
         "displayName": "Wellbecoming Cohort",
         "icon": {
           "color": "#2D72D2",
@@ -1836,12 +2161,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "cohortLabel": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CohortLabel",
-            "rid": "ri.WellbecomingCohort.cohortLabel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WellbecomingCohort.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cohortName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CohortName",
+            "rid": "ri.WellbecomingCohort.cohortName",
             "status": {
               "type": "active"
             },
@@ -1908,48 +2245,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isConsentGated": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsConsentGated",
-            "rid": "ri.WellbecomingCohort.isConsentGated",
+            "displayName": "IsActive",
+            "rid": "ri.WellbecomingCohort.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observationWindowEnd": {
+          "lastUpdated": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ObservationWindowEnd",
-            "rid": "ri.WellbecomingCohort.observationWindowEnd",
+            "displayName": "LastUpdated",
+            "rid": "ri.WellbecomingCohort.lastUpdated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observationWindowStart": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ObservationWindowStart",
-            "rid": "ri.WellbecomingCohort.observationWindowStart",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WellbecomingCohort.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "populationSize": {
+          "populationEstimate": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "PopulationSize",
-            "rid": "ri.WellbecomingCohort.populationSize",
+            "displayName": "PopulationEstimate",
+            "rid": "ri.WellbecomingCohort.populationEstimate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WellbecomingCohort.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1986,54 +2335,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "wellbecomingReliefObservatoryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "wellbecomingReliefObservatoryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.wellbecoming-relief-observatory-to-repository-anchor.ObservationSignal",
+          "objectTypeApiName": "ObservationSignal",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "wellbecomingReliefObservatoryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "wellbecomingReliefObservatoryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.wellbecoming-relief-observatory-to-canonical-parent.ObservationSignal",
+          "objectTypeApiName": "ObservationSignal",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiShiori",
-    "description": "Ontology for aggregate, cohort-level Wellbecoming burden observation, relief-gap analysis, and transparent relief-route proposal within the Tamaki artificial organism.",
+    "description": "Ontology for structural Wellbecoming burden observation, relief gap detection, and transparent relief route proposal within the Tamaki artificial organism.",
     "displayName": "Shiori Wellbecoming Relief Observatory",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shiori-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

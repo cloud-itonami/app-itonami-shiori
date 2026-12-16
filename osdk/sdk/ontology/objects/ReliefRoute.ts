@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ReliefGap } from './ReliefGap.js';
+import type { DatomEmit } from './DatomEmit.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,33 @@ import type {
 
 export namespace ReliefRoute {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperatorApproved'
+    | 'isApproved'
+    | 'ontologyVerificationState'
     | 'proposedAt'
+    | 'proposedBy'
+    | 'repositoryAnchorId'
     | 'routeDescription'
-    | 'transparencyLevel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly originatingGap: $SingleLinkAccessor<ReliefGap>;
+    readonly reliefRoutes: $SingleLinkAccessor<ReliefGap>;
+    readonly route: DatomEmit.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +78,15 @@ export namespace ReliefRoute {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperatorApproved'
+     *   display name: 'IsApproved'
      */
-    readonly isOperatorApproved: $PropType['boolean'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +96,21 @@ export namespace ReliefRoute {
     /**
      *   property status: active
      *
-     *   display name: 'RouteDescription'
+     *   display name: 'ProposedBy'
      */
-    readonly routeDescription: $PropType['string'] | undefined;
+    readonly proposedBy: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransparencyLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly transparencyLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RouteDescription'
+     */
+    readonly routeDescription: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface ReliefRoute extends $ObjectTypeDefinition {
     strictProps: ReliefRoute.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReliefRoute';
-    description: 'A transparent, proposed relief pathway derived from observed Wellbecoming burdens.';
+    description: 'A transparent, operator-gated proposal for addressing a Wellbecoming relief gap.';
     displayName: 'Relief Route';
     icon: {
       type: 'blueprint';
@@ -139,18 +162,25 @@ export interface ReliefRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      originatingGap: $ObjectMetadata.Link<ReliefGap, false>;
+      reliefRoutes: $ObjectMetadata.Link<ReliefGap, false>;
+      route: $ObjectMetadata.Link<DatomEmit, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +214,15 @@ export interface ReliefRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperatorApproved'
+       *   display name: 'IsApproved'
        */
-      isOperatorApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +232,21 @@ export interface ReliefRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RouteDescription'
+       *   display name: 'ProposedBy'
        */
-      routeDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      proposedBy: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransparencyLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      transparencyLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RouteDescription'
+       */
+      routeDescription: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace emitControlDatom {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,17 +59,29 @@ export namespace emitControlDatom {
       nullable: false;
       type: 'string';
     };
-    isAcknowledged: {
-      displayName: 'IsAcknowledged';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    payloadSizeBytes: {
-      displayName: 'PayloadSizeBytes';
+    isEgressPermitted: {
+      displayName: 'IsEgressPermitted';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    payloadSize: {
+      displayName: 'PayloadSize';
+      multiplicity: false;
+      nullable: true;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,11 @@ export namespace emitControlDatom {
   };
 
   /**
-   * Emits a control datom into the KSE mesh topic for downstream Kotoba mesh consumption.
+   * Emits a control datom to the KSE mesh for downstream actor consumption.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly datomTopic: ActionParam.PrimitiveType<'string'>;
@@ -97,9 +117,13 @@ export namespace emitControlDatom {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAcknowledged?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isEgressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly payloadSizeBytes: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly payloadSize?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace emitControlDatom {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Emits a control datom into the KSE mesh topic for downstream Kotoba mesh consumption.
+     * Emits a control datom to the KSE mesh for downstream actor consumption.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: emitControlDatom.Params,
@@ -124,12 +148,13 @@ export namespace emitControlDatom {
 }
 
 /**
- * Emits a control datom into the KSE mesh topic for downstream Kotoba mesh consumption.
+ * Emits a control datom to the KSE mesh for downstream actor consumption.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} datomTopic
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -137,15 +162,17 @@ export namespace emitControlDatom {
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAcknowledged]
- * @param {ActionParam.PrimitiveType<"integer">} payloadSizeBytes
+ * @param {ActionParam.PrimitiveType<"boolean">} isEgressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [payloadSize]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface emitControlDatom extends ActionDefinition<emitControlDatom.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'emitControlDatom';
-    description: 'Emits a control datom into the KSE mesh topic for downstream Kotoba mesh consumption.';
+    description: 'Emits a control datom to the KSE mesh for downstream actor consumption.';
     displayName: 'Emit Control Datom';
     modifiedEntities: {
       DatomEmit: {

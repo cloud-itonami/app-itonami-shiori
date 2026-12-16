@@ -13,6 +13,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CoverageReport,
   DatomEmit,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   ObservationSignal,
   ReliefGap,
   ReliefRoute,
